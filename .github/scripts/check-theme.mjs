@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+// Static checks for the Draft block theme. Node stdlib only.
+// Usage: node .github/scripts/check-theme.mjs   (from the theme root)
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+
+const root = process.cwd();
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(root, p));
+const list = (dir, ext) =>
+	exists(dir) ? fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`) : [];
+
+const HEADER = {
+	'Theme Name': 'Draft',
+	'Theme URI': 'https://github.com/flavioricardo/draft',
+	Author: 'Flavio Ricardo',
+	'Author URI': 'https://github.com/flavioricardo',
+	Version: '2.0.0',
+	'Requires at least': '7.2',
+	'Tested up to': '7.2',
+	'Requires PHP': '7.4',
+	License: 'MIT',
+	'Text Domain': 'draft',
+	'Domain Path': '/languages',
+	Tags: 'block-themes, full-site-editing, one-column, wide-blocks, translation-ready',
+};
+const PALETTE = ['base', 'contrast', 'muted', 'accent', 'subtle'];
+const FONT_FAMILIES = ['body', 'mono'];
+const FONT_SIZES = ['small', 'medium', 'large', 'x-large', 'xx-large'];
+const SPACING = ['20', '30', '40', '50', '60', '70', '80'];
+const TEMPLATES = ['index', 'single', 'page', 'archive', 'search', '404', 'page-blank'];
+const PARTS = ['header', 'footer'];
+const PATTERNS = ['footer', 'hidden-404', 'hidden-no-results', 'hidden-comments', 'hidden-post-meta'];
+const REQUIRED = [
+	'style.css',
+	'functions.php',
+	'theme.json',
+	'screenshot.png',
+	...TEMPLATES.map((t) => `templates/${t}.html`),
+	...PARTS.map((p) => `parts/${p}.html`),
+	...PATTERNS.map((p) => `patterns/${p}.php`),
+	'languages/draft.pot',
+	'languages/pt_BR.po',
+	'languages/pt_BR.mo',
+	'README.md',
+	'LICENSE',
+];
+const FORBIDDEN = ['inc', 'img', 'js', 'CLAUDE.md', 'STATE.md', '.claude', 'docs'];
+
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const slugs = (arr) => (Array.isArray(arr) ? arr.map((x) => x.slug) : []);
+
+const checks = {
+	header() {
+		if (!exists('style.css')) return ['style.css missing'];
+		const css = read('style.css');
+		const errs = [];
+		for (const [key, want] of Object.entries(HEADER)) {
+			const m = css.match(new RegExp(`^\\s*${key}:\\s*(.+?)\\s*$`, 'm'));
+			if (!m) errs.push(`missing "${key}"`);
+			else if (m[1] !== want) errs.push(`"${key}" is "${m[1]}", want "${want}"`);
+		}
+		return errs;
+	},
+
+	'theme-json'() {
+		if (!exists('theme.json')) return ['theme.json missing'];
+		let j;
+		try {
+			j = JSON.parse(read('theme.json'));
+		} catch (e) {
+			return [`invalid JSON: ${e.message}`];
+		}
+		const errs = [];
+		const s = j.settings || {};
+		if (j.version !== 3) errs.push(`version is ${j.version}, want 3`);
+		if (!sameSet(slugs(s.color?.palette), PALETTE)) errs.push(`palette slugs ${slugs(s.color?.palette)}`);
+		if (!sameSet(slugs(s.typography?.fontFamilies), FONT_FAMILIES)) errs.push('font family slugs');
+		if (!sameSet(slugs(s.typography?.fontSizes), FONT_SIZES)) errs.push('font size slugs');
+		if (!sameSet(slugs(s.spacing?.spacingSizes), SPACING)) errs.push('spacing slugs');
+		if (s.layout?.contentSize !== '720px') errs.push('layout.contentSize');
+		if (s.layout?.wideSize !== '1200px') errs.push('layout.wideSize');
+		for (const area of PARTS) {
+			const part = (j.templateParts || []).find((p) => p.name === area);
+			if (!part || part.area !== area) errs.push(`templateParts ${area}`);
+		}
+		if (!(j.customTemplates || []).some((t) => t.name === 'page-blank')) errs.push('customTemplates page-blank');
+		return errs;
+	},
+
+	files() {
+		const errs = REQUIRED.filter((f) => !exists(f)).map((f) => `missing ${f}`);
+		// Only tracked files count: local scratch (docs/, .superpowers/) is git-excluded.
+		const tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).split('\n');
+		const bad = FORBIDDEN.filter((f) => tracked.some((t) => t === f || t.startsWith(`${f}/`)));
+		return errs.concat(bad.map((f) => `must not be tracked: ${f}`));
+	},
+
+	blocks() {
+		const errs = [];
+		const patternSlugs = new Set(
+			list('patterns', '.php').map((f) => (read(f).match(/^\s*\*?\s*Slug:\s*(\S+)/m) || [])[1])
+		);
+		const partSlugs = new Set(list('parts', '.html').map((f) => path.basename(f, '.html')));
+		const re = /<!--\s+(\/)?wp:([a-z0-9/-]+)(\s+(\{.*?\}))?\s+(\/)?-->/gs;
+		for (const file of [...list('templates', '.html'), ...list('parts', '.html')]) {
+			const src = read(file);
+			const stack = [];
+			let m;
+			while ((m = re.exec(src))) {
+				const [, closing, name, , attrs, selfClosing] = m;
+				let parsed = {};
+				if (attrs) {
+					try {
+						parsed = JSON.parse(attrs);
+					} catch {
+						errs.push(`${file}: bad JSON in wp:${name}`);
+					}
+				}
+				if (name === 'pattern' && !patternSlugs.has(parsed.slug)) errs.push(`${file}: unknown pattern ${parsed.slug}`);
+				if (name === 'template-part' && !partSlugs.has(parsed.slug)) errs.push(`${file}: unknown part ${parsed.slug}`);
+				if (selfClosing) continue;
+				if (closing) {
+					const open = stack.pop();
+					if (open !== name) errs.push(`${file}: </wp:${name}> closes ${open ?? 'nothing'}`);
+				} else stack.push(name);
+			}
+			if (stack.length) errs.push(`${file}: unclosed ${stack.join(', ')}`);
+		}
+		return errs;
+	},
+
+	patterns() {
+		const errs = [];
+		for (const file of list('patterns', '.php')) {
+			const src = read(file);
+			const name = path.basename(file, '.php');
+			if (!/^\s*\*?\s*Title:\s*\S/m.test(src)) errs.push(`${file}: no Title`);
+			const slug = (src.match(/^\s*\*?\s*Slug:\s*(\S+)/m) || [])[1];
+			if (slug !== `draft/${name}`) errs.push(`${file}: Slug is ${slug}, want draft/${name}`);
+			if (name.startsWith('hidden-') && !/^\s*\*?\s*Inserter:\s*no\b/m.test(src)) errs.push(`${file}: no "Inserter: no"`);
+			for (const call of src.matchAll(/\b(?:__|_e|_x|_n|esc_html__|esc_html_e|esc_attr__|esc_attr_e|esc_html_x|esc_attr_x)\(([^;]*?)\)/g)) {
+				if (!/'draft'\s*$/.test(call[1].trim())) errs.push(`${file}: i18n call without 'draft' domain: ${call[0].slice(0, 60)}`);
+			}
+			for (const echo of src.matchAll(/(?:\becho\b|<\?=)\s*([^;?]*)/g)) {
+				const expr = echo[1].trim();
+				if (/\$|\(/.test(expr) && !/^(esc_|wp_kses)/.test(expr)) errs.push(`${file}: unescaped echo: ${expr.slice(0, 60)}`);
+			}
+		}
+		return errs;
+	},
+
+	screenshot() {
+		if (!exists('screenshot.png')) return ['screenshot.png missing'];
+		const buf = fs.readFileSync(path.join(root, 'screenshot.png'));
+		const w = buf.readUInt32BE(16);
+		const h = buf.readUInt32BE(20);
+		return w === 1200 && h === 900 ? [] : [`screenshot is ${w}x${h}, want 1200x900`];
+	},
+};
+
+let failed = false;
+for (const [name, fn] of Object.entries(checks)) {
+	const errs = fn();
+	if (errs.length) {
+		failed = true;
+		console.log(`FAIL ${name}`);
+		for (const e of errs) console.log(`  - ${e}`);
+	} else console.log(`PASS ${name}`);
+}
+process.exit(failed ? 1 : 0);
