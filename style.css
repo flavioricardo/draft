@@ -14,3 +14,37 @@ Text Domain: draft
 Domain Path: /languages
 Tags: block-themes, full-site-editing, one-column, wide-blocks, translation-ready
 */
+
+/*
+ * Comments and classic (non-block) content are raw HTML, without block
+ * styles. Keep wide images, embeds, tables, code and long words inside the
+ * column on small screens.
+ */
+.wp-block-comment-template .wp-block-group {
+	min-width: 0;
+}
+
+.wp-block-post-content,
+.wp-block-comment-content {
+	overflow-wrap: anywhere;
+}
+
+:where(.wp-block-post-content, .wp-block-comment-content) :where(img, video, iframe, embed, object) {
+	max-width: 100%;
+}
+
+/* Classic [caption] sets an inline width; the layout max-width alone does not cap it. */
+.wp-block-post-content .wp-caption,
+.wp-block-comment-content .wp-caption {
+	max-width: min(100%, var(--wp--style--global--content-size, 100%));
+}
+
+:where(.wp-block-post-content, .wp-block-comment-content) img {
+	height: auto;
+}
+
+:where(.wp-block-post-content, .wp-block-comment-content) > :where(table, pre) {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
