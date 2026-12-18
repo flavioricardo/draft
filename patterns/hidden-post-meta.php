@@ -18,10 +18,6 @@
 
 	<!-- wp:post-author-name {"isLink":true} /-->
 
-	<!-- wp:paragraph -->
-	<p><?php echo esc_html_x( 'in', 'post category prefix', 'draft' ); ?></p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:post-terms {"term":"category"} /-->
+	<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_attr_x( 'in ', 'post category prefix', 'draft' ); ?>"} /-->
 </div>
 <!-- /wp:group -->

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T05:17:39+00:00\n"
+"POT-Creation-Date: 2026-12-18T05:30:27+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -110,9 +110,9 @@ msgctxt "post author prefix"
 msgid "by"
 msgstr ""
 
-#: patterns/hidden-post-meta.php:22
+#: patterns/hidden-post-meta.php:21
 msgctxt "post category prefix"
-msgid "in"
+msgid "in "
 msgstr ""
 
 #: theme.json
