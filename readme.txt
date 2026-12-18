@@ -3,8 +3,8 @@ Contributors: flavioricardo
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A minimal block theme with neutral design tokens, core blocks only and no build step.
 
@@ -28,6 +28,9 @@ Once a template part is edited in the Site Editor, its content is saved in the d
 
 == Changelog ==
 
+= 2.0.1 =
+* License changed from MIT to GPLv2 or later.
+
 = 2.0.0 =
 * Rewritten as a block theme for WordPress 7.2.
 * Templates: index, single, page, archive, search, 404 and Blank.
@@ -36,8 +39,8 @@ Once a template part is edited in the Site Editor, its content is saved in the d
 == Copyright ==
 
 Draft Blocks WordPress Theme, Copyright 2018-2026 Flávio Ricardo.
-Draft Blocks is distributed under the terms of the MIT License.
+Draft Blocks is distributed under the terms of the GNU General Public License v2 or later.
 
 == Resources ==
 
-* screenshot.png: screenshot of the theme, created by the theme author, MIT License.
+* screenshot.png: screenshot of the theme, created by the theme author, GPLv2 or later.

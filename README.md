@@ -75,4 +75,4 @@ Draft 2.0 is a rewrite. The classic Bootstrap 4 theme is kept at tag [`v1.0.0`](
 
 ## License
 
-[MIT](LICENSE)
+[GNU General Public License v2 or later](LICENSE)
