@@ -11,20 +11,18 @@ const exists = (p) => fs.existsSync(path.join(root, p));
 const list = (dir, ext) =>
 	exists(dir) ? fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(ext)).map((f) => `${dir}/${f}`) : [];
 
-const HEADER = {
-	'Theme Name': 'Draft',
-	'Theme URI': 'https://github.com/flavioricardo/draft',
-	Author: 'Flavio Ricardo',
-	'Author URI': 'https://github.com/flavioricardo',
-	Version: '2.0.0',
-	'Requires at least': '7.2',
-	'Tested up to': '7.2',
-	'Requires PHP': '7.4',
-	License: 'MIT',
-	'Text Domain': 'draft',
-	'Domain Path': '/languages',
-	Tags: 'block-themes, full-site-editing, one-column, wide-blocks, translation-ready',
-};
+// Header keys every project must keep. Values are the project's own.
+const HEADER = [
+	'Theme Name',
+	'Author',
+	'Version',
+	'Requires at least',
+	'Tested up to',
+	'Requires PHP',
+	'License',
+	'Text Domain',
+	'Domain Path',
+];
 const PALETTE = ['base', 'contrast', 'muted', 'accent', 'subtle'];
 const FONT_FAMILIES = ['body', 'mono'];
 const FONT_SIZES = ['small', 'medium', 'large', 'x-large', 'xx-large'];
@@ -46,7 +44,8 @@ const REQUIRED = [
 	'README.md',
 	'LICENSE',
 ];
-const FORBIDDEN = ['inc', 'img', 'js', 'CLAUDE.md', 'STATE.md', '.claude', 'docs'];
+// Only for the Draft starter repo itself: clones are free to track these.
+const STARTER_FORBIDDEN = ['inc', 'img', 'js', 'CLAUDE.md', 'STATE.md', '.claude', 'docs'];
 
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 const slugs = (arr) => (Array.isArray(arr) ? arr.map((x) => x.slug) : []);
@@ -56,10 +55,8 @@ const checks = {
 		if (!exists('style.css')) return ['style.css missing'];
 		const css = read('style.css');
 		const errs = [];
-		for (const [key, want] of Object.entries(HEADER)) {
-			const m = css.match(new RegExp(`^\\s*${key}:\\s*(.+?)\\s*$`, 'm'));
-			if (!m) errs.push(`missing "${key}"`);
-			else if (m[1] !== want) errs.push(`"${key}" is "${m[1]}", want "${want}"`);
+		for (const key of HEADER) {
+			if (!new RegExp(`^\\s*${key}:\\s*\\S`, 'm').test(css)) errs.push(`missing "${key}"`);
 		}
 		return errs;
 	},
@@ -79,8 +76,8 @@ const checks = {
 		if (!sameSet(slugs(s.typography?.fontFamilies), FONT_FAMILIES)) errs.push('font family slugs');
 		if (!sameSet(slugs(s.typography?.fontSizes), FONT_SIZES)) errs.push('font size slugs');
 		if (!sameSet(slugs(s.spacing?.spacingSizes), SPACING)) errs.push('spacing slugs');
-		if (s.layout?.contentSize !== '720px') errs.push('layout.contentSize');
-		if (s.layout?.wideSize !== '1200px') errs.push('layout.wideSize');
+		if (!s.layout?.contentSize) errs.push('layout.contentSize missing');
+		if (!s.layout?.wideSize) errs.push('layout.wideSize missing');
 		for (const area of PARTS) {
 			const part = (j.templateParts || []).find((p) => p.name === area);
 			if (!part || part.area !== area) errs.push(`templateParts ${area}`);
@@ -91,9 +88,16 @@ const checks = {
 
 	files() {
 		const errs = REQUIRED.filter((f) => !exists(f)).map((f) => `missing ${f}`);
+		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft\s*$/m.test(read('style.css'));
+		if (!isStarter) return errs;
 		// Only tracked files count: local scratch (docs/, .superpowers/) is git-excluded.
-		const tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).split('\n');
-		const bad = FORBIDDEN.filter((f) => tracked.some((t) => t === f || t.startsWith(`${f}/`)));
+		let tracked;
+		try {
+			tracked = execSync('git ls-files', { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n');
+		} catch {
+			return errs; // Not a git checkout (e.g. a ZIP download): nothing tracked to check.
+		}
+		const bad = STARTER_FORBIDDEN.filter((f) => tracked.some((t) => t === f || t.startsWith(`${f}/`)));
 		return errs.concat(bad.map((f) => `must not be tracked: ${f}`));
 	},
 

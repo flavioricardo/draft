@@ -8,19 +8,28 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
+      # One job (so the check is named "ci"), linting on the minimum and the latest PHP.
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '7.4'
           coverage: none
 
-      - name: PHP lint
+      - name: PHP lint (7.4)
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
 
-      - uses: actions/setup-node@v4
+      - uses: shivammathur/setup-php@v2
         with:
-          node-version: 20
+          php-version: latest
+          coverage: none
+
+      - name: PHP lint (latest)
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
 
       - name: Theme checks
         run: node .github/scripts/check-theme.mjs
