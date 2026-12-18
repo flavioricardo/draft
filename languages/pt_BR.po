@@ -1,0 +1,228 @@
+# Copyright (C) 2026 Flavio Ricardo
+# This file is distributed under the MIT.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Last-Translator: Flavio Ricardo\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-18 00:00+0000\n"
+"POT-Creation-Date: 2026-12-18T05:17:39+00:00\n"
+"Project-Id-Version: Draft 2.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
+"X-Domain: draft\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Draft"
+msgstr "Draft"
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/flavioricardo/draft"
+msgstr "https://github.com/flavioricardo/draft"
+
+#. Description of the theme
+#: style.css:6
+msgid "A minimal block theme starter. Clone it, rename it, set your design tokens in theme.json and build your project on top."
+msgstr "Um tema de blocos mínimo para começar projetos. Clone, renomeie, defina os tokens de design no theme.json e construa o projeto em cima dele."
+
+#. Author of the theme
+#: style.css:4
+msgid "Flavio Ricardo"
+msgstr "Flavio Ricardo"
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://github.com/flavioricardo"
+msgstr "https://github.com/flavioricardo"
+
+#: patterns/footer.php:3
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Rodapé"
+
+#: patterns/footer.php:7
+msgctxt "Pattern description"
+msgid "Copyright line with the current year and site name, and a WordPress credit."
+msgstr "Linha de copyright com o ano atual e o nome do site, e crédito ao WordPress."
+
+#. translators: 1: current year, 2: site name.
+#: patterns/footer.php:18
+#, php-format
+msgid "© %1$s %2$s"
+msgstr "© %1$s %2$s"
+
+#. translators: %s: WordPress link.
+#: patterns/footer.php:22
+#, php-format
+msgid "Proudly powered by %s"
+msgstr "Orgulhosamente feito com %s"
+
+#: patterns/hidden-404.php:3
+msgctxt "Pattern title"
+msgid "404"
+msgstr "404"
+
+#: patterns/hidden-404.php:12
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+#: patterns/hidden-404.php:16
+msgid "The page you are looking for does not exist or has moved. Try a search."
+msgstr "A página que você procura não existe ou mudou de endereço. Tente uma busca."
+
+#: patterns/hidden-404.php:19
+#: patterns/hidden-no-results.php:15
+msgctxt "search form label"
+msgid "Search"
+msgstr "Buscar"
+
+#: patterns/hidden-404.php:19
+#: patterns/hidden-no-results.php:15
+msgctxt "search button text"
+msgid "Search"
+msgstr "Buscar"
+
+#: patterns/hidden-comments.php:3
+msgctxt "Pattern title"
+msgid "Comments"
+msgstr "Comentários"
+
+#: patterns/hidden-no-results.php:3
+msgctxt "Pattern title"
+msgid "No results"
+msgstr "Sem resultados"
+
+#: patterns/hidden-no-results.php:12
+msgid "Nothing matched your search. Try different words."
+msgstr "Nada corresponde à sua busca. Tente outras palavras."
+
+#: patterns/hidden-post-meta.php:3
+msgctxt "Pattern title"
+msgid "Post meta"
+msgstr "Metadados do post"
+
+#: patterns/hidden-post-meta.php:16
+msgctxt "post author prefix"
+msgid "by"
+msgstr "por"
+
+#: patterns/hidden-post-meta.php:22
+msgctxt "post category prefix"
+msgid "in"
+msgstr "em"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr "Base"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr "Contraste"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr "Suave"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Destaque"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Subtle"
+msgstr "Sutil"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System sans-serif"
+msgstr "Sem serifa do sistema"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System monospace"
+msgstr "Monoespaçada do sistema"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pequeno"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Médio"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Large"
+msgstr "Extragrande"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra Extra Large"
+msgstr "Extragrande 2"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XS"
+msgstr "2XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr "XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr "P"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr "M"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr "G"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr "XG"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XL"
+msgstr "2XG"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Cabeçalho"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Rodapé"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Blank"
+msgstr "Em branco"
