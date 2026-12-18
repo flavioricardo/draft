@@ -1,0 +1,20 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.2"
+	},
+	"steps": [
+		{ "step": "login" },
+		{ "step": "activateTheme", "themeFolderName": "draft" },
+		{ "step": "setSiteOptions", "options": { "blogname": "Draft" } },
+		{
+			"step": "importWxr",
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/WordPress/theme-test-data/master/themeunittestdata.wordpress.xml"
+			}
+		}
+	]
+}
