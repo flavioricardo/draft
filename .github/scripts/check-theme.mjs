@@ -29,7 +29,7 @@ const FONT_SIZES = ['small', 'medium', 'large', 'x-large', 'xx-large'];
 const SPACING = ['20', '30', '40', '50', '60', '70', '80'];
 const TEMPLATES = ['index', 'single', 'page', 'archive', 'search', '404', 'page-blank'];
 const PARTS = ['header', 'footer'];
-const PATTERNS = ['footer', 'hidden-404', 'hidden-no-results', 'hidden-comments', 'hidden-post-meta'];
+const PATTERNS = ['footer', 'hidden-404', 'hidden-blog-heading', 'hidden-no-results', 'hidden-comments', 'hidden-post-meta'];
 // What WordPress needs. Templates, parts and patterns a project removes are fine:
 // the blocks check catches any reference to one that no longer exists.
 const REQUIRED = ['style.css', 'theme.json', 'templates/index.html'];
