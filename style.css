@@ -15,6 +15,11 @@ Domain Path: /languages
 Tags: block-themes, full-site-editing, one-column, wide-blocks, translation-ready
 */
 
+/* Long unbroken words (search queries, term or site names) must not widen the page. */
+:where(h1, h2, h3, h4, h5, h6, .wp-block-query-title, .wp-block-site-title, .wp-block-post-terms) {
+	overflow-wrap: anywhere;
+}
+
 /*
  * Comments and classic (non-block) content are raw HTML, without block
  * styles. Keep wide images, embeds, tables, code and long words inside the
