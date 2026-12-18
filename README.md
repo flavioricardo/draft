@@ -51,10 +51,10 @@ In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`.
 ```
 style.css          theme header + small base CSS for raw HTML content
 theme.json         design tokens and global styles
-functions.php      loads style.css on the front end and in the editor
+functions.php      loads style.css; adds a "Comments are closed." notice
 templates/         index, single, page, archive, search, 404, page-blank
 parts/             header, footer
-patterns/          every user-facing string lives here, so it can be translated
+patterns/          user-facing strings live here, so they can be translated
 languages/         draft.pot, pt_BR
 ```
 
@@ -64,6 +64,7 @@ languages/         draft.pot, pt_BR
 
 - Text in `.html` templates cannot be translated. Put any new user-facing string in a pattern under `patterns/` and reference it with `<!-- wp:pattern {"slug":"draft/..."} /-->`.
 - After changing strings, regenerate the translation files with WP-CLI: `wp i18n make-pot . languages/draft.pot --exclude=.github`, update `languages/pt_BR.po`, then `wp i18n make-mo languages`.
+- The blog index heading is the fixed text "Blog" (`patterns/hidden-blog-heading.php`). Change it if the posts page has another name.
 - Once a template part (like the footer) is edited in the Site Editor, its content is saved to the database. From then on the footer's year and language stay as they were when it was saved.
 
 ## Draft 1.x
