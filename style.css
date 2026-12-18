@@ -53,3 +53,8 @@ Tags: block-themes, full-site-editing, one-column, wide-blocks, translation-read
 	max-width: 100%;
 	overflow-x: auto;
 }
+
+/* Keep words whole in raw table cells: the table scrolls instead of squeezing its columns. */
+:where(.wp-block-post-content, .wp-block-comment-content) > table :where(td, th) {
+	overflow-wrap: normal;
+}
