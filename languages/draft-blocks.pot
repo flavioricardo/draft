@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T06:06:08+00:00\n"
-"Project-Id-Version: Draft 2.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
-"X-Domain: draft\n"
+"POT-Creation-Date: 2026-12-18T13:49:28+00:00\n"
+"Project-Id-Version: Draft Blocks 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/draft-blocks\n"
+"X-Domain: draft-blocks\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
 #: style.css:2
-msgid "Draft"
+msgid "Draft Blocks"
 msgstr ""
 
 #. Theme URI of the theme

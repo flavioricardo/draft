@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Static checks for the Draft block theme. Node stdlib only.
+// Static checks for the Draft Blocks theme. Node stdlib only.
 // Usage: node .github/scripts/check-theme.mjs   (from the theme root)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,7 +43,7 @@ const PATTERNS = ['footer', 'hidden-404', 'hidden-blog-heading', 'hidden-no-resu
 // What WordPress needs. Templates, parts and patterns a project removes are fine:
 // the blocks check catches any reference to one that no longer exists.
 const REQUIRED = ['style.css', 'theme.json', 'templates/index.html'];
-// The Draft starter itself ships all of these.
+// The Draft Blocks starter itself ships all of these.
 const STARTER_REQUIRED = [
 	'functions.php',
 	'readme.txt',
@@ -51,13 +51,13 @@ const STARTER_REQUIRED = [
 	...TEMPLATES.map((t) => `templates/${t}.html`),
 	...PARTS.map((p) => `parts/${p}.html`),
 	...PATTERNS.map((p) => `patterns/${p}.php`),
-	'languages/draft.pot',
+	'languages/draft-blocks.pot',
 	'languages/pt_BR.po',
 	'languages/pt_BR.mo',
 	'README.md',
 	'LICENSE',
 ];
-// Only for the Draft starter repo itself: clones are free to track these.
+// Only for the Draft Blocks starter repo itself: clones are free to track these.
 const STARTER_FORBIDDEN = ['inc', 'img', 'js', 'CLAUDE.md', 'STATE.md', '.claude', 'docs'];
 
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -72,7 +72,7 @@ const checks = {
 			if (!new RegExp(`^\\s*${key}:\\s*\\S`, 'm').test(css)) errs.push(`missing "${key}"`);
 		}
 		// The starter is published on WordPress.org, which rejects unknown tags.
-		if (/^\s*Theme Name:\s*Draft\s*$/m.test(css)) {
+		if (/^\s*Theme Name:\s*Draft Blocks\s*$/m.test(css)) {
 			const tags = ((css.match(/^\s*Tags:(.*)$/m) || [])[1] || '').split(',').map((t) => t.trim()).filter(Boolean);
 			for (const tag of tags) if (!DIRECTORY_TAGS.includes(tag)) errs.push(`tag not allowed on WordPress.org: ${tag}`);
 		}
@@ -107,7 +107,7 @@ const checks = {
 	},
 
 	files() {
-		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft\s*$/m.test(read('style.css'));
+		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft Blocks\s*$/m.test(read('style.css'));
 		const errs = (isStarter ? [...REQUIRED, ...STARTER_REQUIRED] : REQUIRED)
 			.filter((f) => !exists(f))
 			.map((f) => `missing ${f}`);
@@ -166,10 +166,10 @@ const checks = {
 			const name = path.basename(file, '.php');
 			if (!/^\s*\*?\s*Title:\s*\S/m.test(src)) errs.push(`${file}: no Title`);
 			const slug = (src.match(/^\s*\*?\s*Slug:\s*(\S+)/m) || [])[1];
-			if (slug !== `draft/${name}`) errs.push(`${file}: Slug is ${slug}, want draft/${name}`);
+			if (slug !== `draft-blocks/${name}`) errs.push(`${file}: Slug is ${slug}, want draft-blocks/${name}`);
 			if (name.startsWith('hidden-') && !/^\s*\*?\s*Inserter:\s*no\b/m.test(src)) errs.push(`${file}: no "Inserter: no"`);
 			for (const call of src.matchAll(/\b(?:__|_e|_x|_n|esc_html__|esc_html_e|esc_attr__|esc_attr_e|esc_html_x|esc_attr_x)\(([^;]*?)\)/g)) {
-				if (!/'draft'\s*$/.test(call[1].trim())) errs.push(`${file}: i18n call without 'draft' domain: ${call[0].slice(0, 60)}`);
+				if (!/'draft-blocks'\s*$/.test(call[1].trim())) errs.push(`${file}: i18n call without 'draft-blocks' domain: ${call[0].slice(0, 60)}`);
 			}
 			for (const echo of src.matchAll(/(?:\becho\b|<\?=)\s*([^;?]*)/g)) {
 				const expr = echo[1].trim();

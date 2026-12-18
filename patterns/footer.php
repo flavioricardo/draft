@@ -1,12 +1,12 @@
 <?php
 /**
  * Title: Footer
- * Slug: draft/footer
+ * Slug: draft-blocks/footer
  * Categories: footer
  * Block Types: core/template-part/footer
  * Description: Copyright line with the current year and site name, and a WordPress credit.
  *
- * @package Draft
+ * @package Draft_Blocks
  */
 
 ?>
@@ -15,11 +15,11 @@
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:paragraph {"fontSize":"small"} -->
-		<p class="has-small-font-size"><?php echo esc_html( sprintf( /* translators: 1: current year, 2: site name. */ __( '© %1$s %2$s', 'draft' ), wp_date( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
+		<p class="has-small-font-size"><?php echo esc_html( sprintf( /* translators: 1: current year, 2: site name. */ __( '© %1$s %2$s', 'draft-blocks' ), wp_date( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
-		<p class="has-muted-color has-text-color has-small-font-size"><?php echo wp_kses_post( sprintf( /* translators: %s: WordPress link. */ esc_html__( 'Proudly powered by %s', 'draft' ), '<a href="https://wordpress.org">WordPress</a>' ) ); ?></p>
+		<p class="has-muted-color has-text-color has-small-font-size"><?php echo wp_kses_post( sprintf( /* translators: %s: WordPress link. */ esc_html__( 'Proudly powered by %s', 'draft-blocks' ), '<a href="https://wordpress.org">WordPress</a>' ) ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

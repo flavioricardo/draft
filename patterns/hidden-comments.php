@@ -1,10 +1,10 @@
 <?php
 /**
  * Title: Comments
- * Slug: draft/hidden-comments
+ * Slug: draft-blocks/hidden-comments
  * Inserter: no
  *
- * @package Draft
+ * @package Draft_Blocks
  */
 
 ?>

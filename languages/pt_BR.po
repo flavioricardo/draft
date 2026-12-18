@@ -4,22 +4,22 @@ msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language-Team: Portuguese (Brazil)\n"
 "Last-Translator: Flavio Ricardo\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-18 00:00+0000\n"
+"PO-Revision-Date: 2026-12-18T13:49:29+00:00\n"
 "POT-Creation-Date: 2026-12-18T06:06:08+00:00\n"
-"Project-Id-Version: Draft 2.0.0\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Project-Id-Version: Draft Blocks 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
-"X-Domain: draft\n"
+"X-Domain: draft-blocks\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
 #: style.css:2
-msgid "Draft"
-msgstr "Draft"
+msgid "Draft Blocks"
+msgstr "Draft Blocks"
 
 #. Theme URI of the theme
 #: style.css:3

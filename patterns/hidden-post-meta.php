@@ -1,10 +1,10 @@
 <?php
 /**
  * Title: Post meta
- * Slug: draft/hidden-post-meta
+ * Slug: draft-blocks/hidden-post-meta
  * Inserter: no
  *
- * @package Draft
+ * @package Draft_Blocks
  */
 
 ?>
@@ -13,11 +13,11 @@
 	<!-- wp:post-date /-->
 
 	<!-- wp:paragraph -->
-	<p><?php echo esc_html_x( 'by', 'post author prefix', 'draft' ); ?></p>
+	<p><?php echo esc_html_x( 'by', 'post author prefix', 'draft-blocks' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:post-author-name {"isLink":true} /-->
 
-	<!-- wp:post-terms {"term":"category","prefix":"<?php /* translators: Keep the trailing space: it separates the prefix from the category names. */ echo esc_attr_x( 'in ', 'post category prefix', 'draft' ); ?>"} /-->
+	<!-- wp:post-terms {"term":"category","prefix":"<?php /* translators: Keep the trailing space: it separates the prefix from the category names. */ echo esc_attr_x( 'in ', 'post category prefix', 'draft-blocks' ); ?>"} /-->
 </div>
 <!-- /wp:group -->

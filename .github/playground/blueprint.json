@@ -7,8 +7,8 @@
 	},
 	"steps": [
 		{ "step": "login" },
-		{ "step": "activateTheme", "themeFolderName": "draft" },
-		{ "step": "setSiteOptions", "options": { "blogname": "Draft" } },
+		{ "step": "activateTheme", "themeFolderName": "draft-blocks" },
+		{ "step": "setSiteOptions", "options": { "blogname": "Draft Blocks" } },
 		{
 			"step": "importWxr",
 			"file": {
