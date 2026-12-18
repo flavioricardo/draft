@@ -36,6 +36,7 @@ const REQUIRED = ['style.css', 'theme.json', 'templates/index.html'];
 // The Draft starter itself ships all of these.
 const STARTER_REQUIRED = [
 	'functions.php',
+	'readme.txt',
 	'screenshot.png',
 	...TEMPLATES.map((t) => `templates/${t}.html`),
 	...PARTS.map((p) => `parts/${p}.html`),
