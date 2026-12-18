@@ -10,9 +10,7 @@
 ?>
 <!-- wp:comments {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-comments" style="margin-top:var(--wp--preset--spacing--60)">
-	<!-- wp:heading {"level":2,"fontSize":"large"} -->
-	<h2 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Comments', 'draft' ); ?></h2>
-	<!-- /wp:heading -->
+	<!-- wp:comments-title {"fontSize":"large"} /-->
 
 	<!-- wp:comment-template -->
 		<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
