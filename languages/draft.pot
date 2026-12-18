@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T05:36:54+00:00\n"
+"POT-Creation-Date: 2026-12-18T05:54:06+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -37,6 +37,10 @@ msgstr ""
 #. Author URI of the theme
 #: style.css:5
 msgid "https://github.com/flavioricardo"
+msgstr ""
+
+#: functions.php:43
+msgid "Comments are closed."
 msgstr ""
 
 #: patterns/footer.php:3
@@ -84,6 +88,15 @@ msgstr ""
 #: patterns/hidden-no-results.php:15
 msgctxt "search button text"
 msgid "Search"
+msgstr ""
+
+#: patterns/hidden-blog-heading.php:3
+msgctxt "Pattern title"
+msgid "Blog heading"
+msgstr ""
+
+#: patterns/hidden-blog-heading.php:12
+msgid "Blog"
 msgstr ""
 
 #: patterns/hidden-comments.php:3

@@ -2,8 +2,9 @@
 /**
  * Draft theme functions.
  *
- * Block themes get most features from theme.json. This file only loads
- * style.css, so a project can add CSS there without touching PHP.
+ * Block themes get most features from theme.json. This file loads
+ * style.css, so a project can add CSS there without touching PHP, and adds
+ * the one notice the comment blocks lack.
  *
  * @package Draft
  */
@@ -28,3 +29,18 @@ function draft_enqueue_styles() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'draft_enqueue_styles' );
+
+/**
+ * Say that comments are closed when a post already has comments.
+ *
+ * The comment form block prints nothing when comments are closed, so the
+ * existing comments would end with no explanation. Posts without comments
+ * stay silent, as in classic themes.
+ */
+function draft_comments_closed() {
+	$post = get_post();
+	if ( $post && get_comments_number( $post ) && post_type_supports( $post->post_type, 'comments' ) ) {
+		echo '<p class="comments-closed">' . esc_html__( 'Comments are closed.', 'draft' ) . '</p>';
+	}
+}
+add_action( 'comment_form_comments_closed', 'draft_comments_closed' );
