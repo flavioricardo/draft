@@ -10,7 +10,7 @@ msgstr ""
 "Last-Translator: Flavio Ricardo\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-18 00:00+0000\n"
-"POT-Creation-Date: 2026-12-18T05:30:27+00:00\n"
+"POT-Creation-Date: 2026-12-18T05:36:54+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -112,6 +112,7 @@ msgctxt "post author prefix"
 msgid "by"
 msgstr "por"
 
+#. translators: Keep the trailing space: it separates the prefix from the category names.
 #: patterns/hidden-post-meta.php:21
 msgctxt "post category prefix"
 msgid "in "

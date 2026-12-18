@@ -30,10 +30,12 @@ const SPACING = ['20', '30', '40', '50', '60', '70', '80'];
 const TEMPLATES = ['index', 'single', 'page', 'archive', 'search', '404', 'page-blank'];
 const PARTS = ['header', 'footer'];
 const PATTERNS = ['footer', 'hidden-404', 'hidden-no-results', 'hidden-comments', 'hidden-post-meta'];
-const REQUIRED = [
-	'style.css',
+// What WordPress needs. Templates, parts and patterns a project removes are fine:
+// the blocks check catches any reference to one that no longer exists.
+const REQUIRED = ['style.css', 'theme.json', 'templates/index.html'];
+// The Draft starter itself ships all of these.
+const STARTER_REQUIRED = [
 	'functions.php',
-	'theme.json',
 	'screenshot.png',
 	...TEMPLATES.map((t) => `templates/${t}.html`),
 	...PARTS.map((p) => `parts/${p}.html`),
@@ -78,17 +80,21 @@ const checks = {
 		if (!sameSet(slugs(s.spacing?.spacingSizes), SPACING)) errs.push('spacing slugs');
 		if (!s.layout?.contentSize) errs.push('layout.contentSize missing');
 		if (!s.layout?.wideSize) errs.push('layout.wideSize missing');
-		for (const area of PARTS) {
-			const part = (j.templateParts || []).find((p) => p.name === area);
-			if (!part || part.area !== area) errs.push(`templateParts ${area}`);
+		// Every declared part and custom template needs its file.
+		for (const part of j.templateParts || []) {
+			if (!exists(`parts/${part.name}.html`)) errs.push(`templateParts ${part.name}: no parts/${part.name}.html`);
 		}
-		if (!(j.customTemplates || []).some((t) => t.name === 'page-blank')) errs.push('customTemplates page-blank');
+		for (const tpl of j.customTemplates || []) {
+			if (!exists(`templates/${tpl.name}.html`)) errs.push(`customTemplates ${tpl.name}: no templates/${tpl.name}.html`);
+		}
 		return errs;
 	},
 
 	files() {
-		const errs = REQUIRED.filter((f) => !exists(f)).map((f) => `missing ${f}`);
 		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft\s*$/m.test(read('style.css'));
+		const errs = (isStarter ? [...REQUIRED, ...STARTER_REQUIRED] : REQUIRED)
+			.filter((f) => !exists(f))
+			.map((f) => `missing ${f}`);
 		if (!isStarter) return errs;
 		// Only tracked files count: local scratch (docs/, .superpowers/) is git-excluded.
 		let tracked;
@@ -108,8 +114,10 @@ const checks = {
 		);
 		const partSlugs = new Set(list('parts', '.html').map((f) => path.basename(f, '.html')));
 		const re = /<!--\s+(\/)?wp:([a-z0-9/-]+)(\s+(\{.*?\}))?\s+(\/)?-->/gs;
-		for (const file of [...list('templates', '.html'), ...list('parts', '.html')]) {
-			const src = read(file);
+		const files = [...list('templates', '.html'), ...list('parts', '.html'), ...list('patterns', '.php')];
+		for (const file of files) {
+			// Patterns: drop PHP so only block markup is parsed.
+			const src = file.endsWith('.php') ? read(file).replace(/<\?php[\s\S]*?\?>/g, '') : read(file);
 			const stack = [];
 			let m;
 			while ((m = re.exec(src))) {
@@ -156,7 +164,7 @@ const checks = {
 	},
 
 	screenshot() {
-		if (!exists('screenshot.png')) return ['screenshot.png missing'];
+		if (!exists('screenshot.png')) return []; // Reported by "files" when required.
 		const buf = fs.readFileSync(path.join(root, 'screenshot.png'));
 		const w = buf.readUInt32BE(16);
 		const h = buf.readUInt32BE(20);

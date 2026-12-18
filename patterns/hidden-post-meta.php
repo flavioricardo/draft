@@ -18,6 +18,6 @@
 
 	<!-- wp:post-author-name {"isLink":true} /-->
 
-	<!-- wp:post-terms {"term":"category","prefix":"<?php echo esc_attr_x( 'in ', 'post category prefix', 'draft' ); ?>"} /-->
+	<!-- wp:post-terms {"term":"category","prefix":"<?php /* translators: Keep the trailing space: it separates the prefix from the category names. */ echo esc_attr_x( 'in ', 'post category prefix', 'draft' ); ?>"} /-->
 </div>
 <!-- /wp:group -->

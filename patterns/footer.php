@@ -15,7 +15,7 @@
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:paragraph {"fontSize":"small"} -->
-		<p class="has-small-font-size"><?php echo esc_html( sprintf( /* translators: 1: current year, 2: site name. */ __( '© %1$s %2$s', 'draft' ), gmdate( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
+		<p class="has-small-font-size"><?php echo esc_html( sprintf( /* translators: 1: current year, 2: site name. */ __( '© %1$s %2$s', 'draft' ), wp_date( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
