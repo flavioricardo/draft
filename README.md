@@ -19,14 +19,14 @@ No build step, no Node modules, no jQuery, no CDN, no required plugins. Core blo
    rm -rf .git && git init
    ```
 
-2. Replace the slug and the name. They appear in the theme header, pattern slugs (`draft/...`), template references, the text domain, PHP function prefixes and the translation files:
+2. Replace the slug and the name. They appear in the theme header, pattern slugs (`draft/...`), template references, the text domain, PHP function prefixes and the translation files. PHP function names cannot contain hyphens, so the `draft_` prefix gets its own replacement first (for a slug like `acme-co`, use `acme_co_`):
 
    ```
-   grep -rlI --exclude-dir=.git -e draft -e Draft . | xargs sed -i 's/draft/acme/g; s/Draft/Acme/g'
+   grep -rlI --exclude-dir=.git -e draft -e Draft . | xargs perl -pi -e 's/draft_/acme_/g; s/draft/acme/g; s/Draft/Acme/g'
    mv languages/draft.pot languages/acme.pot
    ```
 
-   Then update `Theme URI`, `Author`, `Author URI` and `Description` in `style.css`, and the matching `HEADER` values in `.github/scripts/check-theme.mjs`.
+   `perl -pi` works the same on Linux, macOS and Git Bash. Then update `Theme URI`, `Author`, `Author URI` and `Description` in `style.css`.
 
 3. Set your design in `theme.json`: colors, fonts, font sizes, spacing and layout widths. Keep the slugs (`base`, `contrast`, `muted`, `accent`, `subtle`, `small` to `xx-large`, `20` to `80`) and change the values, so templates and patterns keep working.
 
