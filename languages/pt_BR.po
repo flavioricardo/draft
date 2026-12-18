@@ -10,7 +10,7 @@ msgstr ""
 "Last-Translator: Flavio Ricardo\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-18 00:00+0000\n"
-"POT-Creation-Date: 2026-12-18T05:36:54+00:00\n"
+"POT-Creation-Date: 2026-12-18T05:54:06+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -40,6 +40,10 @@ msgstr "Flavio Ricardo"
 #: style.css:5
 msgid "https://github.com/flavioricardo"
 msgstr "https://github.com/flavioricardo"
+
+#: functions.php:43
+msgid "Comments are closed."
+msgstr "Os comentários estão fechados."
 
 #: patterns/footer.php:3
 msgctxt "Pattern title"
@@ -87,6 +91,15 @@ msgstr "Buscar"
 msgctxt "search button text"
 msgid "Search"
 msgstr "Buscar"
+
+#: patterns/hidden-blog-heading.php:3
+msgctxt "Pattern title"
+msgid "Blog heading"
+msgstr "Título do blog"
+
+#: patterns/hidden-blog-heading.php:12
+msgid "Blog"
+msgstr "Blog"
 
 #: patterns/hidden-comments.php:3
 msgctxt "Pattern title"
