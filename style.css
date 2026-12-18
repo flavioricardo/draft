@@ -3,7 +3,7 @@ Theme Name: Draft
 Theme URI: https://github.com/flavioricardo/draft
 Author: Flavio Ricardo
 Author URI: https://github.com/flavioricardo
-Description: A minimal block theme starter. Clone it, rename it, set your design tokens in theme.json and build your project on top.
+Description: A minimal block theme with neutral design tokens, core blocks only and no build step. Use it as it is, or as a starter for your own theme: rename it, set your colors and fonts in theme.json and build on top.
 Version: 2.0.0
 Requires at least: 7.2
 Tested up to: 7.2
@@ -12,7 +12,7 @@ License: MIT
 License URI: https://opensource.org/licenses/MIT
 Text Domain: draft
 Domain Path: /languages
-Tags: block-themes, full-site-editing, one-column, wide-blocks, translation-ready
+Tags: blog, one-column, wide-blocks, full-site-editing, template-editing, editor-style, translation-ready
 */
 
 /* Long unbroken words (search queries, term or site names) must not widen the page. */

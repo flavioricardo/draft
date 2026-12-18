@@ -26,7 +26,7 @@ No build step, no Node modules, no jQuery, no CDN, no required plugins. Core blo
    mv languages/draft.pot languages/acme.pot
    ```
 
-   `perl -pi` works the same on Linux, macOS and Git Bash. The binary `languages/pt_BR.mo` is skipped, so rebuild it afterwards with `wp i18n make-mo languages`. Then update `Theme URI`, `Author`, `Author URI` and `Description` in `style.css`.
+   `perl -pi` works the same on Linux, macOS and Git Bash. The binary `languages/pt_BR.mo` is skipped, so rebuild it afterwards with `wp i18n make-mo languages`. Then update `Theme URI`, `Author`, `Author URI` and `Description` in `style.css`, and `Contributors`, the description, the changelog and the copyright in `readme.txt`.
 
 3. Set your design in `theme.json`: colors, fonts, font sizes, spacing and layout widths. Keep the slugs (`base`, `contrast`, `muted`, `accent`, `subtle`, `small` to `xx-large`, `20` to `80`) and change the values, so templates and patterns keep working.
 
@@ -44,7 +44,7 @@ In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`.
 
 ## Checks
 
-`node .github/scripts/check-theme.mjs` checks the theme header, `theme.json` tokens, required files, block markup nesting, pattern slugs and escaping, and the screenshot size. CI runs it plus `php -l` on every push and pull request.
+`node .github/scripts/check-theme.mjs` checks the theme header, `theme.json` tokens, required files, block markup nesting, pattern slugs and escaping, and the screenshot size. CI runs it plus `php -l` on every push and pull request. The `.github` folder lives in the [GitHub repository](https://github.com/flavioricardo/draft) and is left out of the theme zip.
 
 ## Structure
 

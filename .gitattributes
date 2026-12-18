@@ -1,0 +1,3 @@
+# Left out of the theme zip (git archive) for WordPress.org.
+.github export-ignore
+.gitattributes export-ignore

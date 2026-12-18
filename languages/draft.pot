@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T05:54:06+00:00\n"
+"POT-Creation-Date: 2026-12-18T06:06:08+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css:6
-msgid "A minimal block theme starter. Clone it, rename it, set your design tokens in theme.json and build your project on top."
+msgid "A minimal block theme with neutral design tokens, core blocks only and no build step. Use it as it is, or as a starter for your own theme: rename it, set your colors and fonts in theme.json and build on top."
 msgstr ""
 
 #. Author of the theme

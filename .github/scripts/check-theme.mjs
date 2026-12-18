@@ -23,6 +23,16 @@ const HEADER = [
 	'Text Domain',
 	'Domain Path',
 ];
+// Tags the WordPress.org theme directory accepts (api.wordpress.org/themes/info/1.2/?action=feature_list).
+const DIRECTORY_TAGS = [
+	'grid-layout', 'one-column', 'two-columns', 'three-columns', 'four-columns', 'left-sidebar', 'right-sidebar',
+	'wide-blocks', 'accessibility-ready', 'block-patterns', 'block-styles', 'buddypress', 'custom-background',
+	'custom-colors', 'custom-header', 'custom-logo', 'custom-menu', 'editor-style', 'featured-image-header',
+	'featured-images', 'flexible-header', 'footer-widgets', 'front-page-post-form', 'full-site-editing',
+	'full-width-template', 'microformats', 'post-formats', 'rtl-language-support', 'sticky-post', 'style-variations',
+	'template-editing', 'theme-options', 'threaded-comments', 'translation-ready', 'blog', 'e-commerce', 'education',
+	'entertainment', 'food-and-drink', 'holiday', 'news', 'photography', 'portfolio',
+];
 const PALETTE = ['base', 'contrast', 'muted', 'accent', 'subtle'];
 const FONT_FAMILIES = ['body', 'mono'];
 const FONT_SIZES = ['small', 'medium', 'large', 'x-large', 'xx-large'];
@@ -36,6 +46,7 @@ const REQUIRED = ['style.css', 'theme.json', 'templates/index.html'];
 // The Draft starter itself ships all of these.
 const STARTER_REQUIRED = [
 	'functions.php',
+	'readme.txt',
 	'screenshot.png',
 	...TEMPLATES.map((t) => `templates/${t}.html`),
 	...PARTS.map((p) => `parts/${p}.html`),
@@ -59,6 +70,11 @@ const checks = {
 		const errs = [];
 		for (const key of HEADER) {
 			if (!new RegExp(`^\\s*${key}:\\s*\\S`, 'm').test(css)) errs.push(`missing "${key}"`);
+		}
+		// The starter is published on WordPress.org, which rejects unknown tags.
+		if (/^\s*Theme Name:\s*Draft\s*$/m.test(css)) {
+			const tags = ((css.match(/^\s*Tags:(.*)$/m) || [])[1] || '').split(',').map((t) => t.trim()).filter(Boolean);
+			for (const tag of tags) if (!DIRECTORY_TAGS.includes(tag)) errs.push(`tag not allowed on WordPress.org: ${tag}`);
 		}
 		return errs;
 	},

@@ -10,7 +10,7 @@ msgstr ""
 "Last-Translator: Flavio Ricardo\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-18 00:00+0000\n"
-"POT-Creation-Date: 2026-12-18T05:54:06+00:00\n"
+"POT-Creation-Date: 2026-12-18T06:06:08+00:00\n"
 "Project-Id-Version: Draft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/flavioricardo/draft/issues\n"
 "X-Domain: draft\n"
@@ -28,8 +28,8 @@ msgstr "https://github.com/flavioricardo/draft"
 
 #. Description of the theme
 #: style.css:6
-msgid "A minimal block theme starter. Clone it, rename it, set your design tokens in theme.json and build your project on top."
-msgstr "Um tema de blocos mínimo para começar projetos. Clone, renomeie, defina os tokens de design no theme.json e construa o projeto em cima dele."
+msgid "A minimal block theme with neutral design tokens, core blocks only and no build step. Use it as it is, or as a starter for your own theme: rename it, set your colors and fonts in theme.json and build on top."
+msgstr "Um tema de blocos minimalista, com tokens de design neutros, apenas blocos do core e sem etapa de build. Use como está ou como base para o seu próprio tema: renomeie, defina cores e fontes no theme.json e construa por cima."
 
 #. Author of the theme
 #: style.css:4
