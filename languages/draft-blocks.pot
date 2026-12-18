@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Flavio Ricardo
-# This file is distributed under the MIT.
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-18T13:49:28+00:00\n"
-"Project-Id-Version: Draft Blocks 2.0.0\n"
+"POT-Creation-Date: 2026-12-18T14:03:33+00:00\n"
+"Project-Id-Version: Draft Blocks 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/draft-blocks\n"
 "X-Domain: draft-blocks\n"
 "X-Generator: WP-CLI 3.0.1\n"
