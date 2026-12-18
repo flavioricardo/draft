@@ -1,181 +1,55 @@
 /*
 Theme Name: Draft
-Theme URI: http://encolh.eu/labs/draft
-Description: A draft to a new WordPress Theme, created from scratch to you start your project with a responsive layout with Bootstrap 4.
-Version: 1.0.0
-Author: Flavio Ricardo (@flavioricardo)
-Author URI: https://medium.com/@flavioricardo91
-Text Domain: draft
+Theme URI: https://github.com/flavioricardo/draft
+Author: Flavio Ricardo
+Author URI: https://github.com/flavioricardo
+Description: A minimal block theme starter. Clone it, rename it, set your design tokens in theme.json and build your project on top.
+Version: 2.0.0
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
 License: MIT
-License URI: http://opensource.org/licenses/mit-license.php
-Tags: custom-header, featured-images, one-column, two-columns
+License URI: https://opensource.org/licenses/MIT
 Text Domain: draft
+Domain Path: /languages
+Tags: block-themes, full-site-editing, one-column, wide-blocks, translation-ready
 */
 
-/*Navigation menu fix*/
-
-nav .menu {
-	height: 3.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 1em 0;
+/* Long unbroken words (search queries, term or site names) must not widen the page. */
+:where(h1, h2, h3, h4, h5, h6, .wp-block-query-title, .wp-block-site-title, .wp-block-post-terms) {
+	overflow-wrap: anywhere;
 }
 
-nav .menu li {
-	display: inline-block;
+/*
+ * Comments and classic (non-block) content are raw HTML, without block
+ * styles. Keep wide images, embeds, tables, code and long words inside the
+ * column on small screens.
+ */
+.wp-block-comment-template .wp-block-group {
+	min-width: 0;
 }
 
-/*Sidebar*/
-
-aside .sidebar-widget li {
-	list-style: none;
+.wp-block-post-content,
+.wp-block-comment-content {
+	overflow-wrap: anywhere;
 }
 
-aside .sidebar-widget li ul {
-	margin-left: 0;
-	margin-right: 0;
-	padding-left: 0;
-	padding-right: 0;
+:where(.wp-block-post-content, .wp-block-comment-content) :where(img, video, iframe, embed, object) {
+	max-width: 100%;
 }
 
-/*Article*/
-
-article {
-	display: inline-block;
+/* Classic [caption] sets an inline width; the layout max-width alone does not cap it. */
+.wp-block-post-content .wp-caption,
+.wp-block-comment-content .wp-caption {
+	max-width: min(100%, var(--wp--style--global--content-size, 100%));
 }
 
-/*Social Media*/
-
-article .share ul {
-	list-style: none;
+:where(.wp-block-post-content, .wp-block-comment-content) img {
+	height: auto;
 }
 
-article .share ul li {
-	display: inline-block;
+:where(.wp-block-post-content, .wp-block-comment-content) > :where(table, pre) {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
 }
-
-article .share ul .whatsapp {
-	display: none;
-}
-
-article .share ul li a img {
-	height: 35px;
-}
-
-/*Footer*/
-
-footer {
-	clear: both;
-}
-
-footer .menu {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-footer .menu li {
-	display: inline-block;
-}
-
-/*Gallery*/
-
-.gallery-columns-2 {
-	-webkit-column-count: 2;
-	-moz-column-count: 2;
-	column-count: 2;
-}
-
-.gallery-columns-3 {
-	-webkit-column-count: 3;
-	-moz-column-count: 3;
-	column-count: 3;
-}
-
-.gallery-columns-4 {
-	-webkit-column-count: 4;
-	-moz-column-count: 4;
-	column-count: 4;
-}
-
-.gallery-columns-5 {
-	-webkit-column-count: 5;
-	-moz-column-count: 5;
-	column-count: 5;
-}
-
-.gallery-columns-6 {
-	-webkit-column-count: 6;
-	-moz-column-count: 6;
-	column-count: 6;
-}
-
-.gallery-columns-7 {
-	-webkit-column-count: 7;
-	-moz-column-count: 7;
-	column-count: 7;
-}
-
-.gallery-columns-8 {
-	-webkit-column-count: 8;
-	-moz-column-count: 8;
-	column-count: 8;
-}
-
-.gallery-columns-9 {
-	-webkit-column-count: 9;
-	-moz-column-count: 9;
-	column-count: 9;
-}
-
-.gallery-item {
-	display: inline-block;
-	margin: 0 0 0.5em;
-	text-align: center;
-	vertical-align: top;
-	width: 100%;
-}
-
-/*Gutenberg*/
-
-.wp-block-cover {
-	margin-top: .5rem !important;
-}
-
-/*Required rules*/
-
-.wp-caption{}
-
-.wp-caption-text{}
-
-.sticky{}
-
-.screen-reader-text{}
-
-.gallery-caption{}
-
-.bypostauthor{}
-
-.alignright{}
-
-.alignleft{}
-
-.aligncenter{}
-
-/*Mobile rules*/
-
-@media (max-width: 576px) {
-	article .share ul .whatsapp {
-		display: inline-block;
-	}
-}
-
-@media (max-width: 768px) {
-	main.container header nav {
-		display: none !important;
-	}
-}
-
-@media (min-width: 992px) {}
-
-@media (min-width: 1200px) {}

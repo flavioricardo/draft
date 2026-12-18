@@ -1,31 +1,75 @@
-A draft to a new WordPress Theme, created from scratch to you start your project with a responsive layout with Bootstrap 4.
+# Draft
 
-[Download Draft Theme for WordPress](https://github.com/flavioricardo/draft/archive/master.zip) &bull; [Source Code](https://github.com/flavioricardo/draft)
+A minimal block theme starter for WordPress. Clone it, rename it, set your design tokens in `theme.json` and build your project on top.
 
-## Features
+No build step, no Node modules, no jQuery, no CDN, no required plugins. Core blocks only.
 
-* Custom header
-* Featured images
-* One column
-* Two columns
-* Responsive
-* Bootstrap 4 compatible
+## Requirements
 
-## Theme installation
+- WordPress 7.2 or later
+- PHP 7.4 or later
+
+## Start a project from Draft
+
+1. Clone the repo into `wp-content/themes/` under your project's slug (`acme` below):
+
+   ```
+   git clone https://github.com/flavioricardo/draft.git acme
+   cd acme
+   rm -rf .git && git init
+   ```
+
+2. Replace the slug and the name. They appear in the theme header, pattern slugs (`draft/...`), template references, the text domain, PHP function prefixes and the translation files. PHP function names cannot contain hyphens, so the `draft_` prefix gets its own replacement first (for a slug like `acme-co`, use `acme_co_`):
+
+   ```
+   grep -rlI --exclude-dir=.git -e draft -e Draft . | xargs perl -pi -e 's/draft_/acme_/g; s/draft/acme/g; s/Draft/Acme/g'
+   mv languages/draft.pot languages/acme.pot
+   ```
+
+   `perl -pi` works the same on Linux, macOS and Git Bash. The binary `languages/pt_BR.mo` is skipped, so rebuild it afterwards with `wp i18n make-mo languages`. Then update `Theme URI`, `Author`, `Author URI` and `Description` in `style.css`.
+
+3. Set your design in `theme.json`: colors, fonts, font sizes, spacing and layout widths. Keep the slugs (`base`, `contrast`, `muted`, `accent`, `subtle`, `small` to `xx-large`, `20` to `80`) and change the values, so templates and patterns keep working.
+
+4. Replace `screenshot.png` (1200×900) with your own.
+
+## Preview locally
+
+With Node installed, [WordPress Playground](https://wordpress.github.io/wordpress-playground/) runs WordPress with the theme and the theme unit test content, no Docker or PHP needed:
 
 ```
-Download or clone the theme folder and copy to "wp-content/themes/".
-Go to WordPress Panel > Appearance > Themes > Draft and click in active.
+npx @wp-playground/cli@latest server --mount-dir . /wordpress/wp-content/themes/draft --blueprint=.github/playground/blueprint.json
 ```
 
-## Plugins
+In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`.
 
-The Draft theme uses some plugins to improve his functionalities, some plugins are optional but some others are required:
+## Checks
 
-* FitVids for WordPress (required)
-* WP Responsive Menu (required)
-* Regenerate Thumbnails (optional)
+`node .github/scripts/check-theme.mjs` checks the theme header, `theme.json` tokens, required files, block markup nesting, pattern slugs and escaping, and the screenshot size. CI runs it plus `php -l` on every push and pull request.
 
-## Author
+## Structure
 
-[Flavio Ricardo](https://medium.com/@flavioricardo91) [(@flavioricardo)](https://twitter.com/flavioricardo), feel free to get in touch or buy me a coffee! :coffee:
+```
+style.css          theme header + small base CSS for raw HTML content
+theme.json         design tokens and global styles
+functions.php      loads style.css on the front end and in the editor
+templates/         index, single, page, archive, search, 404, page-blank
+parts/             header, footer
+patterns/          every user-facing string lives here, so it can be translated
+languages/         draft.pot, pt_BR
+```
+
+`page-blank` is a custom template (named "Blank") with content only, no header or footer, for landing pages.
+
+## Notes
+
+- Text in `.html` templates cannot be translated. Put any new user-facing string in a pattern under `patterns/` and reference it with `<!-- wp:pattern {"slug":"draft/..."} /-->`.
+- After changing strings, regenerate the translation files with WP-CLI: `wp i18n make-pot . languages/draft.pot --exclude=.github`, update `languages/pt_BR.po`, then `wp i18n make-mo languages`.
+- Once a template part (like the footer) is edited in the Site Editor, its content is saved to the database. From then on the footer's year and language stay as they were when it was saved.
+
+## Draft 1.x
+
+Draft 2.0 is a rewrite. The classic Bootstrap 4 theme is kept at tag [`v1.0.0`](https://github.com/flavioricardo/draft/tree/v1.0.0). It is no longer maintained: it required a plugin that WordPress.org closed for a security issue.
+
+## License
+
+[MIT](LICENSE)
