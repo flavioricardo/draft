@@ -4,7 +4,7 @@ A minimal block theme starter for WordPress. Clone it, rename it, set your desig
 
 No build step, no Node modules, no jQuery, no CDN, no required plugins. Core blocks only.
 
-On WordPress.org the theme is named Draft Blocks (slug `draft-blocks`), because the name Draft was already taken there. This repository keeps its old name, `draft`.
+On WordPress.org the theme is published as Draft&nbsp;Blocks, because the name Draft was already taken there. This repository keeps its old name, `draft`. Delete this paragraph in your own theme.
 
 ## Requirements
 

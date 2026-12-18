@@ -72,7 +72,7 @@ const checks = {
 			if (!new RegExp(`^\\s*${key}:\\s*\\S`, 'm').test(css)) errs.push(`missing "${key}"`);
 		}
 		// The starter is published on WordPress.org, which rejects unknown tags.
-		if (/^\s*Theme Name:\s*Draft Blocks\s*$/m.test(css)) {
+		if (/^\s*Theme Name:\s*Draft[ ]Blocks\s*$/m.test(css)) {
 			const tags = ((css.match(/^\s*Tags:(.*)$/m) || [])[1] || '').split(',').map((t) => t.trim()).filter(Boolean);
 			for (const tag of tags) if (!DIRECTORY_TAGS.includes(tag)) errs.push(`tag not allowed on WordPress.org: ${tag}`);
 		}
@@ -107,7 +107,7 @@ const checks = {
 	},
 
 	files() {
-		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft Blocks\s*$/m.test(read('style.css'));
+		const isStarter = exists('style.css') && /^\s*Theme Name:\s*Draft[ ]Blocks\s*$/m.test(read('style.css'));
 		const errs = (isStarter ? [...REQUIRED, ...STARTER_REQUIRED] : REQUIRED)
 			.filter((f) => !exists(f))
 			.map((f) => `missing ${f}`);
